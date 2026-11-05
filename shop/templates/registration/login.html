@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+<div class="narrow">
+    <div class="card">
+        <h1>🔐 Kirish</h1>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="alert alert-error">Login yoki parol noto'g'ri.</div>{% endif %}
+            {% for field in form %}
+                <div class="form-row">
+                    {{ field.label_tag }} {{ field }}
+                    {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn">Kirish</button>
+        </form>
+        <p class="muted mt">Akkauntingiz yo'qmi? <a href="{% url 'signup' %}">Ro'yxatdan o'ting</a></p>
+    </div>
+</div>
+{% endblock %}

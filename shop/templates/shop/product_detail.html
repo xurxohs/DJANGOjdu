@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - Batafsil ma'lumot{% endblock %}
+{% block content %}
+<div class="narrow">
+    <a href="{% url 'shop:product_list_fbv' %}" class="back-link">&larr; Barcha mahsulotlar ro'yxatiga qaytish</a>
+
+    <div class="card">
+        <span class="badge badge-green">Dinamik sahifa (ID: {{ product.id }})</span>
+        <!-- 11-Hafta 5-topshiriq: yuklangan rasm object.image.url orqali -->
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        {% endif %}
+        <h1>{{ product.name }}</h1>
+
+        <div class="info-row"><span class="info-label">Mahsulot ID:</span><span class="info-val">#{{ product.id }}</span></div>
+        <div class="info-row"><span class="info-label">Kategoriya:</span><span class="info-val">{{ product.category.name|default:"—" }}</span></div>
+        <div class="info-row"><span class="info-label">Narxi:</span><span class="info-val price-val">{{ product.price }} so'm</span></div>
+        <div class="info-row"><span class="info-label">Ombordagi mavjud soni:</span><span class="info-val">{{ product.stock }} dona</span></div>
+        <div class="info-row no-border">
+            <span class="info-label">Holati:</span>
+            <span class="info-val {% if product.stock > 0 %}text-green{% else %}text-red{% endif %}">
+                {% if product.stock > 0 %}Sotuvda mavjud{% else %}Tugagan{% endif %}
+            </span>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="actions">
+                <a href="{% url 'shop:product_update' product.id %}" class="nav-btn">✏️ Tahrirlash</a>
+            </div>
+            {% if product.stock > 0 %}
+                <form method="post" action="{% url 'shop:order_create' product.id %}" class="order-form" novalidate>
+                    {% csrf_token %}
+                    {{ order_form.quantity.label_tag }} {{ order_form.quantity }}
+                    <button type="submit" class="btn">🛒 Buyurtma berish</button>
+                    {% for error in order_form.quantity.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+                </form>
+            {% endif %}
+        {% else %}
+            <p class="muted mt">Buyurtma berish uchun <a href="{% url 'login' %}?next={{ request.path }}">tizimga kiring</a>.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

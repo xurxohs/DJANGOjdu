@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Do'kon - Mahsulotlar ro'yxati{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <h1>Do'kon Mahsulotlari</h1>
+        <span class="badge">{{ view_type }}</span>
+    </div>
+    <a href="/admin/" target="_blank" class="nav-btn">⚙️ Admin panel</a>
+</header>
+
+<!-- 4-Hafta: FBV va CBV usullarini almashtirib ko'rsatish -->
+<div class="nav-links">
+    <a href="{% url 'shop:product_list_fbv' %}" class="nav-btn {% if 'FBV' in view_type %}active{% endif %}">1. Function-Based View (FBV)</a>
+    <a href="{% url 'shop:product_list_cbv' %}" class="nav-btn {% if 'CBV' in view_type %}active{% endif %}">2. Class-Based View (CBV)</a>
+</div>
+
+<!-- 4-Hafta 4-topshiriq: "for" tegi sikli; 5-Hafta 5-topshiriq: "url" tegi havola -->
+<div class="products-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <div>
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-thumb">
+                {% else %}
+                    <div class="product-thumb placeholder">Rasm yo'q</div>
+                {% endif %}
+                <h2 class="product-title">{{ product.name }}</h2>
+                <!-- 7-Hafta 5-topshiriq: select_related orqali olingan kategoriya nomi -->
+                <div class="product-category">🏷️ {{ product.category.name|default:"Kategoriyasiz" }}</div>
+                <div class="product-price">{{ product.price }} so'm</div>
+                <div class="product-stock">Ombordagi soni: <strong>{{ product.stock }} ta</strong></div>
+            </div>
+            <a href="{% url 'shop:product_detail' product.id %}" class="btn">Batafsil (ID: {{ product.id }}) &rarr;</a>
+        </div>
+    {% empty %}
+        <div class="empty-alert">
+            <p>Hozircha mahsulotlar mavjud emas. <a href="{% url 'shop:product_create' %}">Mahsulot qo'shing</a>.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
