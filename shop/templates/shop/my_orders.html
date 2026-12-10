@@ -1,25 +1,50 @@
 {% extends 'base.html' %}
+{% load shop_extras %}
 {% block title %}Buyurtmalarim{% endblock %}
 {% block content %}
-<h1 class="mb">🛒 Buyurtmalarim</h1>
+<header class="page-header">
+    <div>
+        <h1>Buyurtmalarim</h1>
+        <div class="page-subtitle">
+            <span class="badge badge-neutral tabular">{{ orders|length }} ta buyurtma</span>
+        </div>
+    </div>
+    <a href="{% url 'shop:product_list_fbv' %}" class="btn-outline">Katalogga o'tish</a>
+</header>
+
 {% if orders %}
-<table class="table">
-    <thead><tr><th>#</th><th>Mahsulot</th><th>Kategoriya</th><th>Soni</th><th>Jami</th><th>Holati</th><th>Sana</th></tr></thead>
-    <tbody>
-    {% for order in orders %}
-        <tr>
-            <td>{{ order.pk }}</td>
-            <td><a href="{% url 'shop:product_detail' order.product.id %}">{{ order.product.name }}</a></td>
-            <td>{{ order.product.category.name|default:"—" }}</td>
-            <td>{{ order.quantity }}</td>
-            <td>{{ order.total_price }} so'm</td>
-            <td>{{ order.get_status_display }}</td>
-            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Mahsulot</th>
+                <th>Kategoriya</th>
+                <th>Soni</th>
+                <th>Jami</th>
+                <th>Holati</th>
+                <th>Sana</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td class="tabular muted">#{{ order.pk }}</td>
+                <td><a href="{% url 'shop:product_detail' order.product.id %}"><strong>{{ order.product.name }}</strong></a></td>
+                <td>{{ order.product.category.name|default:"—" }}</td>
+                <td class="tabular">{{ order.quantity }} dona</td>
+                <td class="tabular"><strong>{{ order.total_price|uzs }} so'm</strong></td>
+                <td><span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                <td class="tabular muted">{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% else %}
-<div class="empty-alert">Hali buyurtma bermagansiz.</div>
+<div class="empty-alert">
+    <p>Hali buyurtma bermagansiz.</p>
+    <a href="{% url 'shop:product_list_fbv' %}" class="btn">Mahsulotlarni ko'rish</a>
+</div>
 {% endif %}
 {% endblock %}

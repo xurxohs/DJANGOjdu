@@ -3,19 +3,29 @@
 {% block content %}
 <div class="narrow">
     <div class="card">
-        <h1>📝 Ro'yxatdan o'tish</h1>
+        <div class="auth-header">
+            <div class="auth-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <h1>Ro'yxatdan o'tish</h1>
+            <p class="muted">Onlayn do'kon tizimida yangi akkaunt yarating</p>
+        </div>
+
         <form method="post" novalidate>
             {% csrf_token %}
             {% for field in form %}
-                <div class="form-row">
+                <div class="form-row {% if field.errors %}has-error{% endif %}">
                     {{ field.label_tag }} {{ field }}
                     {% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}
                     {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
                 </div>
             {% endfor %}
-            <button type="submit" class="btn">Ro'yxatdan o'tish</button>
+            <button type="submit" class="btn btn-block mt">Ro'yxatdan o'tish</button>
         </form>
-        <p class="muted mt">Akkauntingiz bormi? <a href="{% url 'login' %}">Kirish</a></p>
+
+        <div class="auth-footer">
+            Akkauntingiz bormi? <a href="{% url 'login' %}">Kirish</a>
+        </div>
     </div>
 </div>
 {% endblock %}

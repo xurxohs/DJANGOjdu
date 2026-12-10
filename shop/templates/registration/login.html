@@ -3,20 +3,32 @@
 {% block content %}
 <div class="narrow">
     <div class="card">
-        <h1>🔐 Kirish</h1>
+        <div class="auth-header">
+            <div class="auth-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1>Tizimga kirish</h1>
+            <p class="muted">Mahsulotlar va buyurtmalarni boshqarish uchun kiring</p>
+        </div>
+
         <form method="post" novalidate>
             {% csrf_token %}
-            {% if form.non_field_errors %}<div class="alert alert-error">Login yoki parol noto'g'ri.</div>{% endif %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">Login yoki parol noto'g'ri.</div>
+            {% endif %}
             {% for field in form %}
-                <div class="form-row">
+                <div class="form-row {% if field.errors %}has-error{% endif %}">
                     {{ field.label_tag }} {{ field }}
                     {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
                 </div>
             {% endfor %}
             <input type="hidden" name="next" value="{{ next }}">
-            <button type="submit" class="btn">Kirish</button>
+            <button type="submit" class="btn btn-block mt">Kirish</button>
         </form>
-        <p class="muted mt">Akkauntingiz yo'qmi? <a href="{% url 'signup' %}">Ro'yxatdan o'ting</a></p>
+
+        <div class="auth-footer">
+            Akkauntingiz yo'qmi? <a href="{% url 'signup' %}">Ro'yxatdan o'ting</a>
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -16,7 +16,7 @@ class Category(models.Model):
 
 
 class Product(models.Model):
-    name = models.CharField(max_length=200, verbose_name="Mahsulot nomi")
+    name = models.CharField(max_length=200, verbose_name="Mahsulot Nomi")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Narxi")
     stock = models.IntegerField(default=0, verbose_name="Ombordagi soni")
     # 7-Hafta: One-to-Many bog'lanish

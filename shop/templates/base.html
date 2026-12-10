@@ -9,34 +9,62 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+    {% with url_name=request.resolver_match.url_name %}
     <nav class="topbar">
-        <a href="{% url 'shop:product_list_fbv' %}" class="brand">📦 Onlayn do'kon</a>
-        <div class="topbar-links">
-            <a href="{% url 'shop:product_list_fbv' %}">Mahsulotlar</a>
-            <a href="{% url 'shop:about' %}">Men haqimda</a>
-            <a href="/api/shop/">API</a>
-            {% if user.is_authenticated %}
-                <a href="{% url 'shop:product_create' %}">+ Qo'shish</a>
-                <a href="{% url 'shop:my_orders' %}">Buyurtmalarim</a>
-                <span class="muted">👤 {{ user.username }}</span>
-                <form method="post" action="{% url 'logout' %}" class="inline">
-                    {% csrf_token %}
-                    <button type="submit" class="link-btn">Chiqish</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}">Kirish</a>
-                <a href="{% url 'signup' %}" class="btn btn-sm">Ro'yxatdan o'tish</a>
-            {% endif %}
+        <div class="topbar-inner">
+            <a href="{% url 'shop:product_list_fbv' %}" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span>Onlayn do'kon</span>
+            </a>
+
+            <div class="topbar-links">
+                <a href="{% url 'shop:product_list_fbv' %}" class="topbar-link {% if url_name == 'product_list_fbv' or url_name == 'product_list_cbv' %}is-active{% endif %}">Mahsulotlar</a>
+                <a href="{% url 'shop:about' %}" class="topbar-link {% if url_name == 'about' %}is-active{% endif %}">Men haqimda</a>
+                <a href="/api/shop/" class="topbar-link">API</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'shop:product_create' %}" class="topbar-link {% if url_name == 'product_create' %}is-active{% endif %}">+ Qo'shish</a>
+                    <a href="{% url 'shop:my_orders' %}" class="topbar-link {% if url_name == 'my_orders' %}is-active{% endif %}">Buyurtmalarim</a>
+                    <span class="topbar-divider" aria-hidden="true"></span>
+                    <span class="user-chip"><span class="user-dot" aria-hidden="true"></span>{{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="link-btn">Chiqish</button>
+                    </form>
+                {% else %}
+                    <span class="topbar-divider" aria-hidden="true"></span>
+                    <a href="{% url 'login' %}" class="topbar-link {% if url_name == 'login' %}is-active{% endif %}">Kirish</a>
+                    <a href="{% url 'signup' %}" class="btn btn-sm">Ro'yxatdan o'tish</a>
+                {% endif %}
+            </div>
         </div>
     </nav>
+    {% endwith %}
 
     <main class="container">
         {% if messages %}
             {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                <div class="alert alert-{{ message.tags }}" role="status">
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" aria-label="Yopish" onclick="this.parentElement.remove()">&times;</button>
+                </div>
             {% endfor %}
         {% endif %}
         {% block content %}{% endblock %}
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>shop_app &bull; Introduction to Django (2-variant)</span>
+            <div class="footer-links">
+                <a href="{% url 'shop:product_list_fbv' %}">FBV ro'yxat</a>
+                <a href="{% url 'shop:product_list_cbv' %}">CBV ro'yxat</a>
+                <a href="/api/shop/">DRF API</a>
+                <a href="/admin/">Admin</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

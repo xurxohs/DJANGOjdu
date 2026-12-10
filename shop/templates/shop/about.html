@@ -2,17 +2,27 @@
 {% load static %}
 {% block title %}Men haqimda{% endblock %}
 {% block content %}
-<!-- 10-Hafta, 4-topshiriq: "static" tegi orqali rasm, video va logotip -->
-<div class="narrow">
-    <div class="card center">
-        <img src="{% static 'images/jdu_logo.png' %}" alt="JDU logotipi" class="logo">
-        <h1>Men haqimda</h1>
-        <img src="{% static 'images/me.jpg' %}" alt="Mening suratim" class="avatar">
-        <p class="muted mb">Kurs: Introduction to Django • Loyiha: shop_app (Onlayn do'kon)</p>
-        <video controls width="100%" class="video">
-            <source src="{% static 'videos/video.mp4' %}" type="video/mp4">
-            Brauzeringiz video tegini qo'llab-quvvatlamaydi.
-        </video>
+<div class="narrow-lg">
+    <!-- 10-Hafta, 4-topshiriq: "static" tegi orqali rasm, video va logotip -->
+    <div class="card about-card">
+        <div class="about-banner">
+            <img src="{% static 'images/jdu_logo.png' %}" alt="JDU logotipi" class="logo">
+        </div>
+        <div class="about-body">
+            <img src="{% static 'images/me.jpg' %}" alt="Mening suratim" class="avatar">
+            <h1>Men haqimda</h1>
+            <div class="about-chips">
+                <span class="badge">Introduction to Django</span>
+                <span class="badge badge-green">shop_app</span>
+                <span class="badge badge-neutral">2-variant · Onlayn do'kon</span>
+            </div>
+            <div class="video-wrap">
+                <video controls class="video">
+                    <source src="{% static 'videos/video.mp4' %}" type="video/mp4">
+                    Brauzeringiz video tegini qo'llab-quvvatlamaydi.
+                </video>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
